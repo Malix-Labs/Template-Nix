@@ -20,19 +20,25 @@
         description = "Extra unpinned-uses policies merged with the default '\"*\" = \"hash-pin\"' policy.";
       };
 
-      config.pre-commit.settings.hooks = {
-        actionlint.enable = lib.mkDefault true;
-        zizmor = {
-          enable = lib.mkDefault true;
-          args = [
-            "--config"
-            "${(pkgs.formats.yaml { }).generate "zizmor.yml" {
-              rules.unpinned-uses.config.policies = {
-                "*" = "hash-pin";
-              }
-              // cfg.policies;
-            }}"
-          ];
+      config = {
+        templateNix.devShell.packages = with pkgs; [
+          gh
+        ];
+
+        pre-commit.settings.hooks = {
+          actionlint.enable = lib.mkDefault true;
+          zizmor = {
+            enable = lib.mkDefault true;
+            args = [
+              "--config"
+              "${(pkgs.formats.yaml { }).generate "zizmor.yml" {
+                rules.unpinned-uses.config.policies = {
+                  "*" = "hash-pin";
+                }
+                // cfg.policies;
+              }}"
+            ];
+          };
         };
       };
     }
