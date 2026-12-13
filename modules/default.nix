@@ -33,7 +33,7 @@
         settings.configuration = {
           global = {
             # git-hooks.nix passes --config from read-only /nix/store
-            cache = lib.mkDefault false;
+            cache = false;
             disable = [
               "MD005" # rumdl counts tabs as 1 char here vs 4 cols in MD007
               "MD010"
@@ -44,13 +44,13 @@
           };
           MD007 = {
             # CommonMark expands tabs to 4 columns (1 tab per nesting level)
-            indent = lib.mkDefault 4;
+            indent = 4;
           };
           MD009 = {
-            hard-break-style = lib.mkDefault "backslash";
+            hard-break-style = "backslash";
           };
           MD024 = {
-            siblings-only = lib.mkDefault true;
+            siblings-only = true;
           };
           MD033 = {
             allowed-elements = [
