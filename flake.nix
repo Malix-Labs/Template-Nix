@@ -30,7 +30,7 @@
   outputs =
     inputs@{ flake-parts, ... }:
     let
-      base = import ./modules/base.nix {
+      base = flake-parts.lib.importApply ./modules/base.nix {
         inherit (inputs) git-hooks systems;
       };
       github-actions = ./modules/github-actions.nix;
