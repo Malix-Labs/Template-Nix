@@ -43,7 +43,7 @@
       };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ flakeModules.default ];
+      imports = with flakeModules; [ default ];
 
       flake = {
         inherit flakeModules;
