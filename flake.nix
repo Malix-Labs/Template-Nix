@@ -47,9 +47,5 @@
       flake = {
         inherit flakeModules;
       };
-
-      perSystem = {
-        templateNix.zizmor.policies."Malix-Labs/*" = "ref-pin";
-      };
     };
 }

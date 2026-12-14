@@ -34,10 +34,6 @@ Reusable [flake-parts](https://flake.parts) modules providing the formatting, li
 				inputs.template-nix.flakeModules.github-actions
 				# inputs.template-nix.flakeModules.nushell
 			];
-
-			perSystem = {
-				templateNix.zizmor.policies."Malix-Labs/*" = "ref-pin";
-			};
 		};
 }
 ```

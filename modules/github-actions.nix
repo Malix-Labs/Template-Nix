@@ -33,6 +33,7 @@
               "--config"
               "${(pkgs.formats.yaml { }).generate "zizmor.yml" {
                 rules.unpinned-uses.config.policies = {
+                  "Malix-Labs/*" = "ref-pin";
                   "*" = "hash-pin";
                 }
                 // cfg.policies;
