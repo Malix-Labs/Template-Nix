@@ -107,7 +107,7 @@
         devShells.default = lib.mkDefault (
           pkgs.mkShell {
             inputsFrom = [ config.pre-commit.devShell ];
-            packages = config.templateNix.devShell.packages;
+            inherit (config.templateNix.devShell) packages;
           }
         );
       };
