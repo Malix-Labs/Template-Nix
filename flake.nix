@@ -30,17 +30,15 @@
   outputs =
     inputs@{ flake-parts, ... }:
     let
-      base = flake-parts.lib.importApply ./modules/base.nix {
-        inherit (inputs) git-hooks systems;
-      };
-      github-actions = ./modules/github-actions.nix;
-      nushell = ./modules/nushell.nix;
-
       flakeModules = {
-        inherit base github-actions nushell;
+        base = flake-parts.lib.importApply ./modules/base.nix {
+          inherit (inputs) git-hooks systems;
+        };
+        github-actions = ./modules/github-actions.nix;
+        nushell = ./modules/nushell.nix;
         default.imports = [
-          base
-          github-actions
+          flakeModules.base
+          flakeModules.github-actions
         ];
       };
     in
