@@ -36,9 +36,9 @@
         };
         github-actions = ./modules/github-actions.nix;
         nushell = ./modules/nushell.nix;
-        default.imports = [
-          flakeModules.base
-          flakeModules.github-actions
+        default.imports = with flakeModules; [
+          base
+          github-actions
         ];
       };
     in
