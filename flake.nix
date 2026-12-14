@@ -30,12 +30,14 @@
   outputs =
     inputs@{ flake-parts, ... }:
     let
-      flakeModules = rec {
-        base = import ./modules/base.nix {
-          inherit (inputs) git-hooks systems;
-        };
-        github-actions = ./modules/github-actions.nix;
-        nushell = ./modules/nushell.nix;
+      base = import ./modules/base.nix {
+        inherit (inputs) git-hooks systems;
+      };
+      github-actions = ./modules/github-actions.nix;
+      nushell = ./modules/nushell.nix;
+
+      flakeModules = {
+        inherit base github-actions nushell;
         default.imports = [
           base
           github-actions
