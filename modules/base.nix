@@ -21,10 +21,17 @@
       ...
     }:
     {
-      options.templateNix.devShell.packages = lib.mkOption {
-        type = lib.types.listOf lib.types.package;
-        default = [ ];
-        description = "Packages added to the default devShell.";
+      options.templateNix = {
+        devShell.packages = lib.mkOption {
+          type = lib.types.listOf lib.types.package;
+          default = [ ];
+          description = "Packages added to the default devShell.";
+        };
+        flakeChecker.nixpkgsKeys = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ "nixpkgs" ];
+          description = "nixpkgs input keys checked by flake-checker.";
+        };
       };
 
       config = {
@@ -32,6 +39,13 @@
           nixfmt.enable = lib.mkDefault true;
           deadnix.enable = lib.mkDefault true;
           statix.enable = lib.mkDefault true;
+          flake-checker = {
+            enable = lib.mkDefault true;
+            args = [
+              "--nixpkgs-keys"
+              (lib.concatStringsSep "," config.templateNix.flakeChecker.nixpkgsKeys)
+            ];
+          };
           gitleaks.enable = lib.mkDefault true;
           editorconfig-checker = {
             enable = lib.mkDefault true;
