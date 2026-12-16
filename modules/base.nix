@@ -39,6 +39,9 @@
           nixfmt.enable = lib.mkDefault true;
           deadnix.enable = lib.mkDefault true;
           statix.enable = lib.mkDefault true;
+          shellcheck.excludes = [
+            "^\\.envrc$"
+          ];
           flake-checker = {
             enable = lib.mkDefault true;
             args = [
