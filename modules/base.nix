@@ -68,6 +68,7 @@
               global = {
                 # git-hooks.nix passes --config from read-only /nix/store
                 cache = false;
+                editorconfig = true;
                 disable = [
                   "MD005" # rumdl counts tabs as 1 char here vs 4 cols in MD007
                   "MD010"
