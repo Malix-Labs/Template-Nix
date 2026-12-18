@@ -1,4 +1,7 @@
 {
+  nixpkgs-arbitre,
+}:
+{
   lib,
   flake-parts-lib,
   ...
@@ -8,16 +11,29 @@
     {
       config,
       pkgs,
+      system,
       ...
     }:
     let
-      cfg = config.templateNix.zizmor;
+      cfg = config.templateNix.arbitre;
+      inherit (nixpkgs-arbitre.legacyPackages.${system}) arbitre;
+      arbitreConfig = (pkgs.formats.yaml { }).generate "arbitre.yaml" (
+        lib.recursiveUpdate {
+          rules = {
+            dependabot-cooldown.days = 3;
+            unpinned-uses.policies = {
+              "Malix-Labs/*" = "ref-pin";
+              "*" = "hash-pin";
+            };
+          };
+        } cfg.configuration
+      );
     in
     {
-      options.templateNix.zizmor.policies = lib.mkOption {
-        type = lib.types.attrsOf lib.types.str;
+      options.templateNix.arbitre.configuration = lib.mkOption {
+        type = lib.types.attrs;
         default = { };
-        description = "Extra unpinned-uses policies merged with the default '\"*\" = \"hash-pin\"' policy.";
+        description = "Extra arbitre.yaml configuration merged with the default unpinned-uses policies via lib.recursiveUpdate.";
       };
 
       config = {
@@ -25,21 +41,16 @@
           gh
         ];
 
-        pre-commit.settings.hooks = {
-          actionlint.enable = lib.mkDefault true;
-          zizmor = {
-            enable = lib.mkDefault true;
-            args = [
-              "--config"
-              "${(pkgs.formats.yaml { }).generate "zizmor.yml" {
-                rules.unpinned-uses.config.policies = {
-                  "Malix-Labs/*" = "ref-pin";
-                  "*" = "hash-pin";
-                }
-                // cfg.policies;
-              }}"
-            ];
-          };
+        pre-commit.settings.hooks.arbitre = {
+          enable = lib.mkDefault true;
+          entry = "${lib.getExe arbitre} -c ${arbitreConfig}";
+          files = "^(\\.github/(workflows/.*|actions/.*|dependabot\\.ya?ml)|action\\.ya?ml)$";
+          types = [ "yaml" ];
+          pass_filenames = false;
+          formatter = false;
+          extraPackages = with pkgs; [
+            shellcheck
+          ];
         };
       };
     }

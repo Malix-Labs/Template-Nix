@@ -15,6 +15,9 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Temporary until https://github.com/NixOS/nixpkgs/pull/604031 lands in nixos-unstable
+    nixpkgs-arbitre.url = "github:NixOS/nixpkgs/pull/604031/head";
   };
 
   nixConfig = {
@@ -34,7 +37,9 @@
         base = flake-parts.lib.importApply ./modules/base.nix {
           inherit (inputs) git-hooks systems;
         };
-        github-actions = ./modules/github-actions.nix;
+        github-actions = flake-parts.lib.importApply ./modules/github-actions.nix {
+          inherit (inputs) nixpkgs-arbitre;
+        };
         nushell = ./modules/nushell.nix;
         default.imports = with flakeModules; [
           base
