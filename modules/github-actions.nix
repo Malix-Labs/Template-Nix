@@ -1,7 +1,4 @@
 {
-  nixpkgs-arbitre,
-}:
-{
   lib,
   flake-parts-lib,
   ...
@@ -11,12 +8,11 @@
     {
       config,
       pkgs,
-      system,
       ...
     }:
     let
       cfg = config.templateNix.arbitre;
-      inherit (nixpkgs-arbitre.legacyPackages.${system}) arbitre;
+      inherit (pkgs) arbitre;
       arbitreConfig = (pkgs.formats.yaml { }).generate "arbitre.yaml" (
         lib.recursiveUpdate {
           rules = {
