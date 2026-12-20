@@ -32,17 +32,18 @@ Inspired by [Trunk-Based Development](https://trunkbaseddevelopment.com/) / [Git
 
 Optimized for [Continuous Deployment (CD)](https://wikipedia.org/wiki/Continuous_deployment)
 
-Using [Semantic Versioning (SemVer)](https://semver.org/) _(current: [v2](https://semver.org/spec/v2.0.0.html))_
+The default branch (`main`/`master`) must always be deployable.
 
-Each push to the default branch should be tagged with a SemVer Tag
+Using [Semantic Versioning (SemVer)](https://semver.org/) _(current: [v2](https://semver.org/spec/v2.0.0.html))_:
+
+- **Versioned projects** (CLIs, libraries, APIs, reusable actions): tag and release each SemVer bump from the default branch (automated with `cocogitto` + `git-cliff`).
+- **Unversioned projects** (websites, web apps, standalone documentation): deploy directly from the default branch without tags or releases.
 
 Non-SemVer Tags are not encouraged (at least not for long-lived purposes) but allowed
 
 ### GitHub Releases
 
-Optimized for [Continuous Deployment (CD)](https://wikipedia.org/wiki/Continuous_deployment)
-
-Each SemVer Tag pushed to the default branch is meant to be released
+For versioned projects, each SemVer Tag on the default branch is published as a GitHub Release with release notes generated from `CHANGELOG.md` via `git-cliff`.
 
 ### Deployments
 
@@ -118,29 +119,26 @@ The best starting [GitHub project template](https://docs.github.com/issues/plann
 
 ### GitHub Actions
 
-Optimized for [Trunk-Based Development](https://trunkbaseddevelopment.com/) / [GitHub Flow](https://docs.github.com/get-started/using-github/github-flow)
+- **CI (`build.yml`, `check.yml`, `hestia-gc.yml`)**: Nix build, flake checks, and cache GC via [Malix-Labs/CIX](https://github.com/Malix-Labs/CIX)
+- **Template Sync (`remplate.yml`)**: Daily upstream template sync via [Malix-Labs/remplate](https://github.com/Malix-Labs/remplate)
+
+Planned:
 
 - On issue create:
 	- [ ] [Create a branch named as the issue ID and link it to the created issue](https://docs.github.com/issues/tracking-your-work-with-issues/creating-a-branch-for-an-issue)
 		- On first commit push to this branch:
-			- [ ] Create a [draft pull request](https://docs.github.com/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request#marking-a-pull-request-as-ready-for-review) to the [parent issue](https://docs.github.com/issues/managing-your-tasks-with-tasklists/about-tasklists#about-tasklists-and-issue-hierarchy:~:text=You%20can%20create-,parent,-and%20child%20relationships) if any, else master
-- On push to master:
-	- [ ] Create a [draft release](https://docs.github.com/repositories/releasing-projects-on-github/managing-releases-in-a-repository#:~:text=release%20later%2C%20click-,Save%20draft,-.%20You%20can%20then) with a tag annoted with the latest semver tag incremented by one patch
+			- [ ] Create a [draft pull request](https://docs.github.com/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request#marking-a-pull-request-as-ready-for-review) to the [parent issue](https://docs.github.com/issues/managing-your-tasks-with-tasklists/about-tasklists#about-tasklists-and-issue-hierarchy:~:text=You%20can%20create-,parent,-and%20child%20relationships) if any, else `main`
+- On push to `main`:
+	- [ ] Create a [draft release](https://docs.github.com/repositories/releasing-projects-on-github/managing-releases-in-a-repository#:~:text=release%20later%2C%20click-,Save%20draft,-.%20You%20can%20then) with a tag annotated with the latest semver tag incremented by one patch
 
 ### GitHub Files
 
-Fully featued with GitHub files
+Fully featured with GitHub community health and configuration files (account/org-wide defaults can be hosted in a `.github` repository such as [Malix-Labs/.github](https://github.com/Malix-Labs/.github)).
 
 ### GitHub Settings
 
-GitHub Settings cannot be embeded in a [GitHub repository template](https://docs.github.com/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) copied data, therefore, you have to [copy them manually](https://github.com/Malix-Labs/Template#github-settings)
+Managed declaratively via [Malix-Labs/Template-Infra](https://github.com/Malix-Labs/Template-Infra) (non-default settings applied on top of GitHub's defaults):
 
-#### General
-
-##### Pull Requests
-
-- Allow merge commits
-	Default commit message: Pull request title
-- Allow squash merging
-	Default commit message: Default message
-- Allow rebase merging
+- **Features**: Discussions enabled, Wiki disabled
+- **Pull Requests**: Merge commit title `PR_TITLE` with blank body, auto-merge enabled, always suggest updating PR branches, automatically delete head branches
+- **Security**: Vulnerability alerts (Dependabot alerts) enabled
