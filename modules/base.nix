@@ -123,12 +123,12 @@
           };
         };
 
-        devShells.default = lib.mkDefault (
-          pkgs.mkShell {
-            inputsFrom = [ config.pre-commit.devShell ];
-            inherit (config.templateNix.devShell) packages;
-          }
-        );
+        devShells.template = pkgs.mkShell {
+          inputsFrom = [ config.pre-commit.devShell ];
+          inherit (config.templateNix.devShell) packages;
+        };
+
+        devShells.default = lib.mkDefault config.devShells.template;
       };
     }
   );
