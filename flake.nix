@@ -41,9 +41,11 @@
           inherit (inputs) nixpkgs-arbitre;
         };
         nushell = ./modules/nushell.nix;
+        release = ./modules/release.nix;
         default.imports = with flakeModules; [
           base
           github-actions
+          release
         ];
       };
     in
