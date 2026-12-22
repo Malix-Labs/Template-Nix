@@ -1,18 +1,44 @@
-{ lib, ... }:
+{ lib, flake-parts-lib, ... }:
 {
-  perSystem =
-    { pkgs, ... }:
+  options.perSystem = flake-parts-lib.mkPerSystemOption (
     {
-      templateNix.devShell.packages = with pkgs; [
-        cocogitto
-        git-cliff
-      ];
+      config,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.templateNix.release;
+    in
+    {
+      options.templateNix.release.enable = lib.mkEnableOption "automated SemVer releases with cocogitto and git-cliff";
 
-      pre-commit.settings.hooks.cog = {
-        enable = lib.mkDefault true;
-        name = "cog";
-        entry = "${lib.getExe pkgs.cocogitto} verify --ignore-merge-commits --ignore-fixup-commits --file";
-        stages = [ "commit-msg" ];
+      config = {
+        templateNix.devShell.packages = lib.optionals cfg.enable (
+          with pkgs;
+          [
+            cocogitto
+            git-cliff
+          ]
+        );
+
+        packages = lib.mkIf cfg.enable {
+          cog-config = (pkgs.formats.toml { }).generate "cog.toml" {
+            tag_prefix = "v";
+            disable_changelog = true;
+            ignore_merge_commits = true;
+            pre_bump_hooks = [
+              "git-cliff --tag v{{version}} --unreleased --prepend CHANGELOG.md"
+            ];
+          };
+        };
+
+        pre-commit.settings.hooks.cog = {
+          enable = lib.mkDefault true;
+          name = "cog";
+          entry = "${lib.getExe pkgs.cocogitto} verify --ignore-merge-commits --ignore-fixup-commits --file";
+          stages = [ "commit-msg" ];
+        };
       };
-    };
+    }
+  );
 }
