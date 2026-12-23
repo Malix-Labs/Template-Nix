@@ -28,6 +28,7 @@
             ignore_merge_commits = true;
             pre_bump_hooks = [
               "if [ -f CHANGELOG.md ]; then git-cliff --tag v{{version}} --unreleased --prepend CHANGELOG.md; else git-cliff --tag v{{version}} --output CHANGELOG.md; fi"
+              "${lib.getExe pkgs.rumdl} fmt --silent CHANGELOG.md"
             ];
           };
         };
