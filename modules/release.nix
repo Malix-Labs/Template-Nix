@@ -27,7 +27,7 @@
             disable_changelog = true;
             ignore_merge_commits = true;
             pre_bump_hooks = [
-              "git-cliff --tag v{{version}} --unreleased --prepend CHANGELOG.md"
+              "if [ -f CHANGELOG.md ]; then git-cliff --tag v{{version}} --unreleased --prepend CHANGELOG.md; else git-cliff --tag v{{version}} --output CHANGELOG.md; fi"
             ];
           };
         };
