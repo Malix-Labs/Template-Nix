@@ -17,7 +17,7 @@
     };
 
     # Temporary until https://github.com/NixOS/nixpkgs/pull/607721 lands in nixos-unstable
-    nixpkgs-arbitre.url = "github:NixOS/nixpkgs/pull/607721/head";
+    nixpkgs-arbitre.url = "github:NixOS/nixpkgs/master";
   };
 
   nixConfig = {
