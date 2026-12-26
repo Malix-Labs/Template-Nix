@@ -16,8 +16,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Temporary until https://github.com/NixOS/nixpkgs/pull/604031 lands in nixos-unstable
-    nixpkgs-arbitre.url = "github:NixOS/nixpkgs/pull/604031/head";
+    # Temporary until https://github.com/NixOS/nixpkgs/pull/607721 lands in nixos-unstable
+    nixpkgs-arbitre.url = "github:NixOS/nixpkgs/pull/607721/head";
   };
 
   nixConfig = {
