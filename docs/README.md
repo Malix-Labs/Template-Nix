@@ -1,4 +1,4 @@
-# [@Malix-Labs](https://github.com/Malix-Labs) General [Repository Template](https://docs.github.com/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+# [@Malix-Labs](https://github.com/Malix-Labs) Own [Repository Template](https://docs.github.com/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
 
 After creating a repository from the [@Malix-Labs](https://github.com/Malix-Labs) [repository template](https://docs.github.com/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), this file is to be cleared.
 It is accessible online at <https://github.com/Malix-Labs/Template#readme>
@@ -6,8 +6,8 @@ It is accessible online at <https://github.com/Malix-Labs/Template#readme>
 ## Usage
 
 1. [ ] [Create a repository from this template](https://docs.github.com/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template#creating-a-repository-from-a-template)
-2. [ ] Search "`github.com/<USERNAME>/<REPOSITORY>`" and replace all "`<USERNAME>`" by the User/Organization name and "`<REPOSITORY>`" by the Repository name
-3. [ ] Apply [GitHub settings & rulesets](https://github.com/Malix-Labs/Template-Infra) (either via Terranix + OpenTofu or `nix run github:Malix-Labs/Template-Infra -- <USERNAME>/<REPOSITORY>`)
+2. [ ] Search "`github.com/Malix-Labs/<REPOSITORY>`" and replace all "`<REPOSITORY>`" by the Repository name
+3. [ ] Apply [GitHub settings & rulesets](https://github.com/Malix-Labs/Template-Infra) (either via Terranix + OpenTofu or `nix run github:Malix-Labs/Template-Infra -- Malix-Labs/<REPOSITORY>`)
 
 Companion repositories:
 
