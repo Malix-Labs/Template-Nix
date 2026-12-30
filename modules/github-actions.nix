@@ -17,17 +17,6 @@
     let
       cfg = config.templateNix.arbitre;
       inherit (nixpkgs-arbitre.legacyPackages.${system}) arbitre;
-      arbitreConfig = (pkgs.formats.yaml { }).generate "arbitre.yaml" (
-        lib.recursiveUpdate {
-          rules = {
-            dependabot-cooldown.days = 3;
-            unpinned-uses.policies = {
-              "Malix-Labs/*" = "ref-pin";
-              "*" = "hash-pin";
-            };
-          };
-        } cfg.configuration
-      );
     in
     {
       options.templateNix.arbitre.configuration = lib.mkOption {
@@ -43,11 +32,16 @@
 
         pre-commit.settings.hooks.arbitre = {
           enable = lib.mkDefault true;
-          entry = "${lib.getExe arbitre} -c ${arbitreConfig}";
-          files = "^(\\.github/(workflows/.*|actions/.*|dependabot\\.ya?ml)|action\\.ya?ml)$";
-          types = [ "yaml" ];
-          pass_filenames = false;
-          formatter = false;
+          package = arbitre;
+          settings.configuration = lib.recursiveUpdate {
+            rules = {
+              dependabot-cooldown.days = 3;
+              unpinned-uses.policies = {
+                "Malix-Labs/*" = "ref-pin";
+                "*" = "hash-pin";
+              };
+            };
+          } cfg.configuration;
           extraPackages = with pkgs; [
             shellcheck
           ];
