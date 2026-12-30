@@ -50,6 +50,32 @@
             ];
           };
           gitleaks.enable = lib.mkDefault true;
+          gitignore-baseline = {
+            enable = lib.mkDefault true;
+            name = "gitignore-baseline";
+            entry = lib.getExe (
+              pkgs.writeShellApplication {
+                name = "gitignore-baseline";
+                runtimeInputs = [ pkgs.gnugrep ];
+                text = ''
+                  if [ ! -f .gitignore ]; then
+                    echo "Missing .gitignore" >&2
+                    exit 1
+                  fi
+                  missing=0
+                  for line in result 'result-*' .direnv/ .envrc.local .pre-commit-config.yaml; do
+                    if ! grep -Fxq -- "$line" .gitignore; then
+                      echo ".gitignore missing required baseline entry: $line" >&2
+                      missing=1
+                    fi
+                  done
+                  exit "$missing"
+                '';
+              }
+            );
+            pass_filenames = false;
+            always_run = true;
+          };
           editorconfig-checker = {
             enable = lib.mkDefault true;
             excludes = [
