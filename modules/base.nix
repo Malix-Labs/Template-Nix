@@ -53,8 +53,6 @@
           editorconfig-checker = {
             enable = lib.mkDefault true;
             excludes = [
-              "\\.age$"
-              "\\.lock$"
               "^LICENSE\\.md$"
               "\\.nix$"
             ];
