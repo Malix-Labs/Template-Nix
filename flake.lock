@@ -70,28 +70,11 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
-    "nixpkgs-arbitre": {
-      "locked": {
-        "lastModified": 1798311051,
-        "narHash": "sha256-OsejcWMoEGDmCpDKP2ioFSO+vM6n4u5s5HziazrNn7o=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "b63c093b4bd67c89d9f0b07c49d16f69b65b5f7f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "master",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-arbitre": "nixpkgs-arbitre",
         "systems": "systems"
       }
     },

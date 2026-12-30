@@ -1,7 +1,4 @@
 {
-  nixpkgs-arbitre,
-}:
-{
   lib,
   flake-parts-lib,
   ...
@@ -11,12 +8,10 @@
     {
       config,
       pkgs,
-      system,
       ...
     }:
     let
       cfg = config.templateNix.arbitre;
-      inherit (nixpkgs-arbitre.legacyPackages.${system}) arbitre;
       arbitreConfig = (pkgs.formats.yaml { }).generate "arbitre.yaml" (
         lib.recursiveUpdate {
           rules = {
@@ -43,7 +38,7 @@
 
         pre-commit.settings.hooks.arbitre = {
           enable = lib.mkDefault true;
-          entry = "${lib.getExe arbitre} -c ${arbitreConfig}";
+          entry = "${lib.getExe pkgs.arbitre} -c ${arbitreConfig}";
           files = "^(\\.github/(workflows/.*|actions/.*|dependabot\\.ya?ml)|action\\.ya?ml)$";
           types = [ "yaml" ];
           pass_filenames = false;
