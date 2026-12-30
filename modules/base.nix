@@ -83,7 +83,7 @@
                 indent = 4;
               };
               MD009 = {
-                hard-break-style = "backslash";
+                hard-break-style = "consistent";
               };
               MD024 = {
                 siblings-only = true;
