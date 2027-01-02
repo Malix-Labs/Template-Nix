@@ -1,4 +1,6 @@
 {
+  description = "Reusable flake-parts dev, formatting, and linting defaults for Malix-Labs/Template";
+
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
@@ -7,12 +9,11 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    template-nix = {
-      url = "github:Malix-Labs/Template-Nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-      };
+    systems.url = "github:nix-systems/default";
+
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -27,8 +28,27 @@
   };
 
   outputs =
-    inputs@{ flake-parts, template-nix, ... }:
+    inputs@{ flake-parts, ... }:
+    let
+      flakeModules = {
+        base = flake-parts.lib.importApply ./modules/base.nix {
+          inherit (inputs) git-hooks systems;
+        };
+        github-actions = ./modules/github-actions.nix;
+        nushell = ./modules/nushell.nix;
+        release = ./modules/release.nix;
+        default.imports = with flakeModules; [
+          base
+          github-actions
+          release
+        ];
+      };
+    in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ template-nix.flakeModules.default ];
+      imports = with flakeModules; [ default ];
+
+      flake = {
+        inherit flakeModules;
+      };
     };
 }
